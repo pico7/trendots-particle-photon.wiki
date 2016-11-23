@@ -1,45 +1,13 @@
-// This #include statement was automatically added by the Particle IDE.
-#include "Trendots.h"
-#include "HttpClient.h"
-#include "application.h"
+## Config items
 
-int led = D7;                       // little blue LED on your board
-bool isDebug = true;                // set to false in production
+* **Trendots trendots(isDebug)** - Instantiates the Trendots library, the isDebug determines if debug information will be outputted to the serial port.
 
-Trendots trendots(isDebug);
+## API
 
-void setup() {
-    pinMode(led, OUTPUT);
-      
-    if(isDebug) {
-        Serial.begin(9600);         // serial loggin; used for debugging
-    }
-}
+* **trendots.post("")** - The action of sending data to trendots, this function will return true if successful 
 
-void loop() {
+Here is how the data should be formated:
+{\"valueA\": \"4\", \"valueB\": \"55\", \"valueC\": \"55\"}
 
-    if(isDebug) {
-        Serial.println();
-        Serial.println("Application>\tStart of Loop.");
-    }
-    
-    if(trendots.post("{\"valueA\": \"4\", \"valueB\": \"55\"}")) {
-        
-        // one long blink on success
-        digitalWrite(led, HIGH);
-        delay(2000);
-        digitalWrite(led, LOW);
-    } else {
-        
-        // blink twice on error
-        digitalWrite(led, HIGH);
-        delay(500);        
-        digitalWrite(led, LOW);
-        delay(500);   
-        digitalWrite(led, HIGH);
-        delay(500);           
-        digitalWrite(led, LOW);
-    }
-    
-    delay(10000);
-}
+_you can add as many values as you wish; you will need to map those later in [Trendots.com](https://www.trendots.com)_
+
